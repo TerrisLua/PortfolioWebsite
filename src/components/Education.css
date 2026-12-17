@@ -1,53 +1,606 @@
+
+/* =========================================
+   1. EDUCATION THEME
+========================================= */
+
 .education-section {
-    padding: 20px;
-    color: #fff; /* Set text color to white */
+  --edu-primary: #087c68;
+  --edu-heading: #000000;
+  --edu-text: #000000;
+  --edu-muted: #333333;
+
+  --edu-background: #ffffff;
+  --edu-border: #dce1e7;
+
+  --edu-tag-background: #edf1f5;
+  --edu-accent-light: #e0f2ed;
+
+  --edu-timeline-line: #9fcfc2;
+
+  --edu-font: 'Segoe UI', Arial, sans-serif;
+
+  --edu-card-radius: 12px;
+  --edu-card-padding: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--edu-font);
+  font-size: 1rem;
+  font-weight: 400;
+
+  color: var(--edu-text);
+
+  text-align: left;
+}
+
+.education-section *,
+.education-section *::before,
+.education-section *::after {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   2. EDUCATION TIMELINE
+========================================= */
+
+.education-section .education-timeline {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =========================================
+   3. TIMELINE ITEM
+========================================= */
+
+.education-section .education-timeline-item {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    42px minmax(0, 1fr);
+
+  column-gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding-bottom: 26px;
+}
+
+.education-section
+.education-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+
+/* Connecting timeline line */
+
+.education-section
+.education-timeline-item:not(:last-child)::before {
+  content: '';
+
+  position: absolute;
+
+  top: 21px;
+  bottom: -21px;
+  left: 20px;
+
+  width: 2px;
+
+  background-color: var(--edu-timeline-line);
+}
+
+
+/* =========================================
+   4. TIMELINE ICON
+========================================= */
+
+.education-section .education-timeline-icon {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  background-color: var(--edu-accent-light);
+
+  border: 1px solid var(--edu-primary);
+  border-radius: 50%;
+
+  color: var(--edu-primary);
+
+  z-index: 1;
+}
+
+.education-timeline-icon svg {
+  display: block;
+
+  width: 21px;
+  height: 21px;
+}
+
+
+/* =========================================
+   5. TIMELINE CONTENT
+========================================= */
+
+.education-section .education-timeline-content {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =========================================
+   6. EDUCATION DATE
+========================================= */
+
+.education-section .education-date {
+  display: block;
+
+  margin: 10px 0 14px;
+
+  font-family: var(--edu-font);
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+
+  color: var(--edu-muted);
+
+  text-align: left;
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   7. EDUCATION CARD
+========================================= */
+
+.education-section .education-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: var(--edu-card-padding);
+
+  background-color: var(--edu-background);
+
+  border: 1px solid var(--edu-border);
+  border-radius: var(--edu-card-radius);
+
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.035);
+
+  color: var(--edu-text);
+
+  text-align: left;
+  cursor: default;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.education-section .education-box:hover {
+  border-color: #9fcfc2;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   8. CARD HEADER
+========================================= */
+
+.education-section .education-card-header {
+  width: 100%;
+
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+
+/* =========================================
+   9. QUALIFICATION TITLE
+========================================= */
+
+.education-section .education-title {
+  margin: 0 0 6px;
+
+  font-family: var(--edu-font);
+  font-size: 1.2rem;
+  font-weight: 700;
+
+  line-height: 1.4;
+
+  color: var(--edu-heading);
+
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   10. INSTITUTION NAME
+========================================= */
+
+.education-section .education-institution {
+  margin: 0;
+
+  font-family: var(--edu-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  color: var(--edu-primary);
+
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   11. ACADEMIC HONOURS
+========================================= */
+
+.education-section .education-honours {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  gap: 8px;
+
+  margin: 0 0 18px;
+  padding: 10px 14px;
+
+  background-color: var(--edu-accent-light);
+
+  border: 1px solid #b5ded2;
+  border-radius: 8px;
+
+  font-family: var(--edu-font);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  color: var(--edu-primary);
+
+  text-align: left;
+}
+
+.education-section .education-honours svg {
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+}
+
+.education-section .education-honours span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   12. EDUCATION DESCRIPTION
+========================================= */
+
+.education-section .education-summary {
+  width: 100%;
+
+  margin: 0 0 18px;
+
+  font-family: var(--edu-font);
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  color: var(--edu-text);
+
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   13. ACADEMIC SKILL TAGS
+========================================= */
+
+.education-section .education-skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  width: 100%;
+
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.education-section .education-skills li {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 6px 11px;
+
+  background-color: var(--edu-tag-background);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+
+  font-family: var(--edu-font);
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  color: var(--edu-text);
+
+  list-style: none;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   14. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .education-section .education-timeline-item {
+    column-gap: 14px;
   }
-  
-  .education-box {
-    background-color: #000;
-    border: 2px solid #444;
+
+  .education-section .education-box {
+    padding: 18px;
+  }
+
+  .education-section .education-title {
+    font-size: 1.15rem;
+  }
+
+}
+
+
+/* =========================================
+   15. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+  .education-section {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+  }
+
+
+  /* Compact timeline */
+
+  .education-section .education-timeline-item {
+    grid-template-columns:
+      34px minmax(0, 1fr);
+
+    column-gap: 10px;
+
+    padding-bottom: 22px;
+  }
+
+  .education-section
+  .education-timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .education-section
+  .education-timeline-item:not(:last-child)::before {
+    left: 16px;
+
+    top: 17px;
+    bottom: -17px;
+  }
+
+
+  /* Timeline icons */
+
+  .education-section .education-timeline-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .education-timeline-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+
+  /* Education date */
+
+  .education-section .education-date {
+    margin: 7px 0 12px;
+
+    font-size: 0.75rem;
+  }
+
+
+  /* Education card */
+
+  .education-section .education-box {
+    padding: 16px;
+
     border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 20px;
-    cursor: pointer;
-    transition: transform 0.3s, font-size 0.3s;
-    overflow: hidden; /* Ensure content stays within the box */
-  }
-  
-  .education-box:hover {
-    transform: scale(1.05);
-    font-size: 1.1em; /* Optional: scale text slightly */
-  }
-  
-  .education-date {
-    font-size: 0.6em;
-    color: #ffffff;
-    margin-bottom: 10px;
-  }
-  
-  .education-box h4,
-  .education-box p,
-  .education-box ul li {
-    color: #fff; /* Ensure text inside boxes is white */
   }
 
-  .education-box h4 {
-    font-size: 0.9em;
+  .education-section .education-title {
+    font-size: 1.15rem;
   }
 
-  .education-box .education-institution
-  {
-    font-size: 0.7em;
-
+  .education-section .education-institution {
+    font-size: 0.95rem;
   }
 
-  
-  .education-box ul {
-    list-style: disc inside; /* Ensure bullet points are shown */
-    padding-left: 20px; /* Adjust padding as needed */
+  .education-section .education-summary {
+    font-size: 1rem;
+
+    line-height: 1.7;
   }
-  
-  .education-box ul li {
-    font-size: 1em; /* Set the font size for bullet points */
+
+
+  /* Academic honours */
+
+  .education-section .education-honours {
+    font-size: 0.8rem;
+
+    padding: 9px 10px;
   }
-  
+
+
+  /* Skill tags */
+
+  .education-section .education-skills {
+    gap: 6px;
+  }
+
+  .education-section .education-skills li {
+    font-size: 0.75rem;
+
+    padding: 5px 9px;
+  }
+
+}
+
+
+/* =========================================
+   16. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 480px) {
+
+  .education-section .education-timeline-item {
+    grid-template-columns:
+      28px minmax(0, 1fr);
+
+    column-gap: 8px;
+  }
+
+  .education-section
+  .education-timeline-item:not(:last-child)::before {
+    left: 13px;
+
+    top: 14px;
+    bottom: -14px;
+  }
+
+  .education-section .education-timeline-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .education-timeline-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .education-section .education-box {
+    padding: 14px;
+  }
+
+  .education-section .education-date {
+    margin-top: 4px;
+
+    font-size: 0.7rem;
+  }
+
+  .education-section .education-title {
+    font-size: 1.1rem;
+  }
+
+  .education-section .education-summary {
+    font-size: 0.95rem;
+  }
+
+  .education-section .education-honours {
+    gap: 6px;
+
+    font-size: 0.75rem;
+  }
+
+  .education-section .education-honours svg {
+    width: 16px;
+    height: 16px;
+  }
+
+}
+
+
+/* =========================================
+   17. TOUCHSCREEN SUPPORT
+========================================= */
+
+@media (hover: none) {
+
+  .education-section .education-box:hover {
+    border-color: var(--edu-border);
+
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.035);
+  }
+
+}
+
+
+/* =========================================
+   18. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .education-section .education-box {
+    animation: none;
+    transition: none;
+  }
+
+}

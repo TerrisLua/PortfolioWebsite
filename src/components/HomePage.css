@@ -1,443 +1,1153 @@
- /* HomePage.css */
- @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap');
 
- @keyframes glowing {
-  0% {
-    box-shadow: 0 0 5px #bfbfbf, 0 0 10px #bfbfbf, 0 0 15px #bfbfbf, 0 0 20px #bfbfbf, 0 0 25px #bfbfbf, 0 0 30px #bfbfbf, 0 0 35px #bfbfbf, 0 0 40px #bfbfbf;
-  }
-  50% {
-    box-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 30px #ffffff, 0 0 40px #ffffff, 0 0 50px #ffffff, 0 0 60px #ffffff, 0 0 70px #ffffff, 0 0 80px #ffffff;
-  }
-  100% {
-    box-shadow: 0 0 5px #bfbfbf, 0 0 10px #bfbfbf, 0 0 15px #bfbfbf, 0 0 20px #bfbfbf, 0 0 25px #bfbfbf, 0 0 30px #bfbfbf, 0 0 35px #bfbfbf, 0 0 40px #bfbfbf;
-  }
+/* =========================================
+   1. GLOBAL THEME AND DESIGN VARIABLES
+========================================= */
+
+:root {
+  --portfolio-primary: #172033;
+  --portfolio-accent: #087c68;
+  --portfolio-accent-light: #e0f2ed;
+
+  --portfolio-background: #f5f6f8;
+  --portfolio-white: #ffffff;
+
+  --portfolio-text: #000000;
+  --portfolio-muted: #000000;
+  --portfolio-border: #dce1e7;
+
+  --portfolio-font: 'Segoe UI', Arial, sans-serif;
+
+  --portfolio-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  /* Hero colours */
+
+  --hero-accent: #8bd5c6;
+  --hero-text: #ffffff;
+  --hero-muted: #cbd5e1;
+  --status-green: #4ade80;
+
+  /* Typography */
+
+  --font-size-section: 1.5rem;
+  --font-size-title: 1.125rem;
+  --font-size-subtitle: 0.9375rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.75rem;
+  --font-size-button: 0.875rem;
+  --font-size-metric: 1.375rem;
+
+  /* Font weights */
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Spacing */
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  /* Card styling */
+
+  --card-radius: 12px;
+  --button-radius: 8px;
+  --card-padding: 24px;
 }
-/* General styles */
-body, html {
+
+
+/* =========================================
+   2. GENERAL STYLING
+========================================= */
+
+html,
+body {
+  width: 100%;
   margin: 0;
   padding: 0;
-  width: 100%;
-  height: 100%;
-  font-family: 'Playfair Display', serif;
-  overflow-x: hidden; /* Prevent horizontal scrolling */
+
+  font-family: var(--portfolio-font);
+  font-weight: 400;
+  line-height: 1.6;
+
+  background-color: var(--portfolio-white);
+  color: var(--portfolio-primary);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--portfolio-font);
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 h3 {
-  font-size: 1.5em;
-  margin-bottom: 20px;
-  color: inherit; /* Ensure it inherits the color from the parent */
-  font-family: 'Roboto Slab', serif;
+  font-size: 1.5rem;
+  margin: 0 0 20px;
+  color: inherit;
 }
 
 a {
-  color: inherit; /* Ensure links inherit color */
+  color: inherit;
 }
 
 a:hover {
-  text-decoration: none; /* Remove underline on hover */
-}
-
-
-.paragraph {
-  font-size: 1.15rem;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  margin-bottom: 10px;
-}
-
-
-
-.profile-pic-container {
-  display: flex;
-  align-items: center;
-  height: 100vh; /* Ensure it takes up the full viewport height */
-  background: linear-gradient(135deg, #1f1f1f, #121212); /* Background gradient */
-}
-
-.profile-pic {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #000000; /* Initial border color */
-  animation: glowing 5s infinite; /* Apply the animation */
-  margin-right: 50px; /* Add margin to the right to separate from text */
-}
-
-.button {
-  display: inline-block;
-  padding: 10px 20px;
-  font-size: 1rem;
-  color: #fff;
-  background-color: #007bff;
-  border-radius: 5px;
   text-decoration: none;
-  transition: background-color 0.3s;
 }
 
-.highlight {
-  font-weight: bold; /* Make the font bolder */
+button {
+  font-family: inherit;
 }
 
-.subtext {
-  display: block;
-  font-size: 1rem;
-  margin-top: 12px;
-  opacity: 0.9;
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
 }
 
-.button:hover {
-  background-color: #0056b3;
+img {
+  max-width: 100%;
 }
 
-.resume-button {
-  display: inline-block;
-  padding: 10px 20px;
-  font-size: 1rem;
-  font-family: 'Lato', sans-serif;
-  color: #f8fcfa; /* Green text color */
-  background-color: #000; /* Black background */
-  border: 2px solid #f5f5f5; /* Green border */
-  border-radius: 25px; /* Rounded corners */
-  text-decoration: none;
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-  margin-top: 20px; /* Add margin for spacing */
+.portfolio-page {
+  width: 100%;
+  min-width: 0;
 }
 
-.resume-button:hover {
-  background-color: #ffffff; /* Green background on hover */
-  color: #000; /* Black text on hover */
-  border-color: #000; /* Black border on hover */
-}
 
-.resume-button svg {
-  margin-right: 10px; /* Space between icon and text */
-}
+/* =========================================
+   3. GENERAL SECTION LAYOUT
+========================================= */
 
-/* Section styles */
 .section {
   display: flex;
   flex-direction: column;
+
   justify-content: center;
   align-items: center;
+
   width: 100%;
+  padding: 50px 20px;
+
   text-align: center;
-  padding: 50px 0;
 }
 
 .section.light {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  background: #ffffff; /* White background */
-  color: #333333; /* Dark gray text */
-  padding: 50px 20px;
-  box-sizing: border-box; /* Include padding and border in the element's total width and height */
-
+  background-color: var(--portfolio-white);
+  color: var(--portfolio-primary);
 }
+
 .section.dark {
-  background: #070707; /* Light black background */
-  color: #ffffff; /* White text */
+  background-color: var(--portfolio-primary);
+  color: var(--portfolio-white);
 }
 
-.home-section {
-  background: url('background.jpg') no-repeat center center;
-  background-size: cover;
+
+/* Prevent sticky navigation covering headings */
+
+.portfolio-page #home,
+.portfolio-page #about,
+.portfolio-page #projects,
+.portfolio-page #contact {
+  scroll-margin-top: 82px;
+}
+
+
+/* =========================================
+   4. HOMEPAGE HERO SECTION
+========================================= */
+
+.portfolio-page .home-section {
+  position: relative;
+
   display: flex;
+
   justify-content: center;
   align-items: center;
-  padding: 50px 0;
-  height: 80vh; /* Increase height to 150% of the viewport height */
-  overflow-x: hidden; /* Prevent horizontal scrolling */
-  position: relative;
+
+  width: 100%;
+
+  min-height: 50vh;
+  height: auto;
+
+  padding: 48px 24px;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0.45)
+    ),
+    url('background.jpg') center / cover no-repeat;
+
+  background-color: #171c20;
+
+  color: var(--hero-text);
 }
 
-.home-content {
-  display: flex;
+
+/* =========================================
+   5. HERO CONTENT LAYOUT
+========================================= */
+
+.portfolio-page .home-content {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) 240px;
+
   align-items: center;
-  max-width: 1200px;
+
+  width: 100%;
+  max-width: 1080px;
+
   margin: 0 auto;
-  text-align: left;
-  flex-wrap: wrap; /* Allow wrapping on smaller screens */
-}
 
-.home-image {
-  margin-right: 70px; /* Increase margin to move text to the right */
-}
+  gap: 56px;
 
-.home-text {
-  max-width: 600px;
   text-align: left;
 }
 
-/* Experience section */
-.about-container {
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start; /* Align items to the top */
-  width: 80%;
-  max-width: 1200px;
-  margin: 0 auto;
+.portfolio-page .home-text {
+  width: 100%;
+  min-width: 0;
+  max-width: 650px;
+
   text-align: left;
-  padding: 2em; /* Add padding for spacing */
-  background: #f9f9f9; /* Light background color */
-  border-radius: 8px; /* Rounded corners */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
-  flex-wrap: nowrap; /* Prevent wrapping to align items correctly */
 }
 
-.about-sidebar {
+
+/* =========================================
+   6. HERO TYPOGRAPHY
+========================================= */
+
+.portfolio-page .hero-eyebrow {
+  margin: 0 0 6px;
+
+  font-family: var(--portfolio-font);
+  font-size: 1rem;
+  font-weight: 500;
+
+  color: var(--hero-accent);
+}
+
+.portfolio-page .hero-name {
+  margin: 0 0 6px;
+
+  font-family: var(--portfolio-font);
+
+  font-size: clamp(
+    2rem,
+    4vw,
+    3rem
+  );
+
+  font-weight: 700;
+  line-height: 1.15;
+
+  color: var(--hero-text);
+}
+
+.portfolio-page .hero-name span {
+  color: var(--hero-accent);
+}
+
+.portfolio-page .hero-role {
+  margin: 0 0 18px;
+
+  font-family: var(--portfolio-font);
+  font-size: 1.5rem;
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  color: var(--hero-accent);
+}
+
+.portfolio-page .hero-description {
+  max-width: 620px;
+
+  margin: 0;
+
+  font-family: var(--portfolio-font);
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 1.75;
+
+  color: #ffffff;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   7. AVAILABILITY STATUS
+========================================= */
+
+.portfolio-page .hero-availability-wrapper {
   display: flex;
   flex-direction: column;
-  margin-right: 20px;
+
+  align-items: flex-start;
+
+  margin: 22px 0 26px;
 }
 
-.tab-button {
-  background-color: #000; /* Dark black background */
-  border: 2px solid #444; /* Border for the buttons */
-  border-radius: 5px; /* Rounded corners */
-  color: #fff;
-  padding: 15px 20px;
-  text-align: left;
-  cursor: pointer;
-  font-size: 1.2em;
-  font-weight: bold; /* Make the font bolder */
-  margin-bottom: 10px; /* Space between each box */
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-}
+.portfolio-page .hero-status {
+  display: inline-flex;
 
-.tab-button.active {
-  background-color: #000; /* Maintain dark black background */
-  color: #00ff89; /* Change text color to match the style */
-  border-color: #00ff89; /* Change border color to match the style */
-}
+  align-items: center;
 
-.tab-button:hover{
-  background-color: #000; /* Maintain dark black background */
-  color: #00ff89; /* Change text color to match the style */
-}
+  max-width: 100%;
 
-.about-content-wrapper {
-  flex: 1;
-  padding: 20px; /* Add padding for the content */
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start; /* Align items to the top */
-}
+  gap: 10px;
 
-.about-content {
-  font-size: 1.2em;
-  line-height: 1.6;
-  color: #000; /* Light gray text for better readability */
-}
+  margin: 0;
+  padding: 8px 14px;
 
-.about-content h1 {
-  font-size: 2em;
-  margin-bottom: 20px;
-  color: #000; /* Highlighted color for the header */
-}
+  background-color:
+    rgba(139, 213, 198, 0.10);
 
-.about-content h4 {
-  font-size: 1.1em;
-}
+  border: 1px solid
+    rgba(139, 213, 198, 0.35);
 
-.about-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px; /* Space between items */
-}
+  border-radius: 999px;
 
-.about-content p {
-  font-size: 0.8em;
-}
+  font-family: var(--portfolio-font);
+  font-size: 0.85rem;
+  font-weight: 500;
 
-
-.detail-item {
-  flex: 1 1 45%; /* Adjust width as needed */
-  display: flex;
-  justify-content: space-between;
-  padding: 10px;
-  background-color: #ebebeb;
-  border: 1px solid #ffffff;
-  border-radius: 5px;
-}
-
-.detail-title {
-  font-weight: bold;
-  color: #000;
-  margin-right: 10px;
-}
-
-.about-content p {
-  margin-bottom: 15px;
-  text-align: justify; /* Justify text for a cleaner look */
-}
-
-.experience ul,
-.skills ul {
-  list-style: none;
-  padding: 0;
-}
-
-.experience ul li,
-.skills ul li {
-  margin-bottom: 10px;
   line-height: 1.5;
+
+  color: var(--hero-accent);
+}
+
+.portfolio-page .status-dot {
+  display: inline-block;
+
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  background-color: var(--status-green);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 4px rgba(74, 222, 128, 0.13),
+    0 0 8px rgba(74, 222, 128, 0.20);
 }
 
 
-.experience h4,
-.education p {
-  font-size: 1.2em;
-  margin-bottom: 5px;
+/* =========================================
+   8. PROFILE PICTURE
+========================================= */
+
+.portfolio-page .home-image {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin: 0;
+
+  justify-self: center;
 }
 
-.experience-date {
-  font-size: 0.9em;
+.portfolio-page .profile-pic {
+  display: block;
+
+  width: 180px;
+  height: 180px;
+
+  margin: 0;
+
+  object-fit: cover;
+
+  border: 2px solid var(--hero-accent);
+  border-radius: 50%;
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.20);
+
+  transition: transform 0.25s ease;
+}
+
+.portfolio-page .profile-pic:hover {
+  transform: scale(1.03);
+}
+
+
+/* =========================================
+   9. PROFILE LOCATION
+========================================= */
+
+.portfolio-page .profile-location {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin: 14px 0 0;
+
+  font-family: var(--portfolio-font);
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  color: #e2e8f0;
+
+  text-align: center;
+}
+
+.portfolio-page .profile-location svg {
+  width: 13px;
+  height: 13px;
+
+  color: var(--hero-accent);
+}
+
+
+/* =========================================
+   10. GENERAL BUTTONS
+========================================= */
+
+.button,
+.resume-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  padding: 12px 22px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: var(--portfolio-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.button {
+  background-color: var(--portfolio-accent);
   color: #ffffff;
 }
 
-.icon {
-  font-size: 2em;
-  margin: 10px;
-  position: relative;
+.button:hover {
+  background-color: #065f50;
+  color: #ffffff;
 }
 
-.icon[data-tooltip]:hover:before,
-.icon[data-tooltip]:hover:after {
-  visibility: visible;
-  opacity: 1;
+
+/* =========================================
+   11. HERO ACTION BUTTONS
+========================================= */
+
+.portfolio-page .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 12px;
 }
 
-.icon[data-tooltip]:before {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #00ff89;
-  color: #000;
-  padding: 5px 10px;
-  border-radius: 5px;
-  white-space: nowrap;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.portfolio-page .hero-actions a {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  margin: 0;
+  padding: 10px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: var(--portfolio-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.icon[data-tooltip]:after {
-  content: '';
-  position: absolute;
-  bottom: calc(100% - 5px);
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 5px;
-  border-style: solid;
-  border-color: transparent transparent #00ff89 transparent;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.about-text {
-  flex: 1;
-  padding-right: 2em;
-  font-size: 1.1em; /* Adjust font size for a nicer look */
-  line-height: 1.6;
-  line-height: 1.6; /* Increase line height for better readability */
-  max-width: 500px; /* Set max-width to control text width */
+.portfolio-page .hero-actions .resume-button {
+  background-color: #ffffff;
+  color: #172033;
+
+  border-color: #ffffff;
 }
 
-.about-text h2 {
-  font-size: 2em;
-  margin-bottom: 0.5em;
-  color: #007bff; /* Teal for the section heading */
+.portfolio-page .hero-actions .resume-button:hover {
+  background-color: #e0f2ed;
+  border-color: #e0f2ed;
 }
 
-.experience {
-  margin-bottom: 2em;
-  border-left: 4px solid #007bff; /* Add a left border to highlight the section */
-  padding-left: 1em; /* Add padding inside the border */
+.resume-button svg {
+  margin-right: 9px;
 }
 
-.experience h3 {
-  color: #333333; /* Dark gray for the job title */
+.portfolio-page .hero-actions .hero-project-button {
+  background-color: transparent;
+
+  color: var(--hero-accent);
+
+  border-color: var(--hero-accent);
+
+  gap: 8px;
 }
 
-.about-text ul {
-  list-style: disc inside;
+.portfolio-page .hero-project-button:hover {
+  background-color: rgba(139, 213, 198, 0.12);
+}
+
+.portfolio-page .home-section a:focus-visible {
+  outline-color: var(--hero-accent);
+}
+
+
+/* =========================================
+   12. ABOUT SECTION CONTAINER
+========================================= */
+
+.about-container {
+  display: flex;
+  flex-wrap: nowrap;
+
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  width: 95%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 32px;
+
+  gap: 30px;
+
+  background-color: var(--portfolio-background);
+
+  border: 1px solid var(--portfolio-border);
+  border-radius: 12px;
+
+  box-shadow: var(--portfolio-shadow);
+
+  font-family: var(--portfolio-font);
+  font-weight: 400;
+
+  color: var(--portfolio-text);
+
+  text-align: left;
+}
+
+
+/* =========================================
+   13. ABOUT SIDEBAR
+========================================= */
+
+.about-container .about-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  flex-shrink: 0;
+
+  width: 160px;
+
+  gap: 10px;
+
+  margin: 0;
   padding: 0;
 }
 
-.about-text li {
-  margin-bottom: 1em;
-  color: #333333; /* Dark gray text for the list items */
-  font-size: 0.7em; /* Slightly larger font for list items */
+
+/* =========================================
+   14. SIDEBAR BUTTONS
+========================================= */
+
+.about-container .about-sidebar .tab-button {
+  display: block;
+
+  width: 100%;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 14px 20px;
+
+  background-color: var(--portfolio-white);
+
+  color: var(--portfolio-primary);
+
+  border: 1px solid var(--portfolio-border);
+  border-radius: 8px;
+
+  font-family: var(--portfolio-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.divider {
-  width: 1px;
-  background-color: #000000; /* Black color for divider */
-  margin: 0 2em;
-  height: 80%; /* Adjust height as needed */
+.about-container .about-sidebar .tab-button.active {
+  background-color: var(--portfolio-accent-light);
+
+  color: var(--portfolio-accent);
+
+  border-color: var(--portfolio-accent);
 }
 
-.about-icons {
-  flex: 1;
+.about-container .about-sidebar .tab-button:hover {
+  background-color: #edf1f5;
+
+  color: var(--portfolio-accent);
+
+  border-color: var(--portfolio-accent);
+}
+
+.about-container .about-sidebar .tab-button.active:hover {
+  background-color: var(--portfolio-accent-light);
+}
+
+.about-container .about-sidebar .tab-button:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   15. ABOUT CONTENT WRAPPER
+========================================= */
+
+.about-container .about-content-wrapper {
   display: flex;
   flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  justify-content: flex-start;
+  align-self: stretch;
+
+  margin: 0;
+  padding: 0;
+}
+
+.about-container .about-content {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--portfolio-font);
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 1.8;
+
+  text-align: left;
+
+  color: var(--portfolio-text);
+}
+
+
+/* =========================================
+   16. ABOUT SECTION HEADINGS
+========================================= */
+
+.about-container .about-content > h1,
+.about-container .about-content > h2,
+.about-container .about-content > h3,
+.about-container .about-content > h4,
+.about-container .about-content-wrapper > h1,
+.about-container .about-content-wrapper > h2,
+.about-container .about-content-wrapper > h3,
+.about-container .about-content-wrapper > h4 {
+  margin: 0 0 20px;
+  padding: 0;
+
+  font-family: var(--portfolio-font);
+  font-size: var(--font-size-section);
+  font-weight: 700;
+
+  line-height: 1.4;
+
+  text-align: left;
+
+  color: var(--portfolio-primary);
+}
+
+
+/* =========================================
+   17. ABOUT ME PARAGRAPHS
+========================================= */
+
+.about-container .about-content > p,
+.about-container .about-text p {
+  margin: 0 0 16px;
+
+  font-family: var(--portfolio-font);
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  text-align: left;
+
+  color: #000000;
+
+  overflow-wrap: anywhere;
+}
+
+.about-text {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 1.8;
+}
+
+.about-text h2 {
+  margin: 0 0 20px;
+
+  font-family: var(--portfolio-font);
+  font-size: 1.5rem;
+  font-weight: 700;
+
+  color: var(--portfolio-primary);
+}
+
+.about-text ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+.about-text li {
+  margin-bottom: 10px;
+
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  color: #000000;
+}
+
+
+/* =========================================
+   18. PROFESSIONAL INFORMATION CARDS
+========================================= */
+
+/* Four-card information grid */
+
+.about-container .about-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  width: 100%;
+
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+
+/* Individual card */
+
+.about-container .detail-item {
+  display: flex;
+
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  min-width: 0;
+
+  gap: 8px;
+
+  margin: 0;
+  padding: 14px;
+
+  background-color: var(--portfolio-white);
+
+  border: 1px solid var(--portfolio-border);
+  border-radius: 8px;
+
+  font-family: var(--portfolio-font);
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  line-height: 1.6;
+
+  color: #000000;
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Subtle card hover effect */
+
+.about-container .detail-item:hover {
+  border-color: var(--portfolio-accent);
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* Prevent card content overflow */
+
+.about-container .detail-item > * {
+  min-width: 0;
+  max-width: 100%;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Card heading and icon */
+
+.about-container .detail-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  width: 100%;
+}
+
+
+/* Teal professional icons */
+
+.about-container .detail-icon {
+  width: 15px;
+  height: 15px;
+
+  flex-shrink: 0;
+
+  color: var(--portfolio-accent);
+}
+
+
+/* Card heading label */
+
+.about-container .detail-title {
+  margin: 0;
+
+  font-family: var(--portfolio-font);
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  color: #333333;
+}
+
+
+/* Card information value */
+
+.about-container .detail-value {
+  display: block;
+
+  width: 100%;
+
+  margin: 0;
+
+  font-family: var(--portfolio-font);
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  line-height: 1.6;
+
+  color: #000000;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Links inside cards */
+
+.about-container .detail-item a {
+  color: var(--portfolio-accent);
+
+  text-decoration: none;
+}
+
+.about-container .detail-item a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   19. EXPERIENCE, EDUCATION AND SKILLS
+========================================= */
+
+/*
+  Individual component styling remains in:
+  Experience.css
+  Education.css
+  Skills.css
+*/
+
+.about-container .experience-section,
+.about-container .education-section,
+.about-container .skills-section {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Legacy experience selectors */
+
+.about-container .experience {
+  margin-bottom: 24px;
+  padding-left: 16px;
+
+  border-left:
+    3px solid var(--portfolio-accent);
+}
+
+.about-container .experience h3,
+.about-container .experience h4 {
+  color: var(--portfolio-primary);
+}
+
+.about-container .experience ul {
+  padding-left: 20px;
+}
+
+.about-container .experience ul li {
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+
+
+/* Legacy education selectors */
+
+.about-container .education p {
+  font-family: var(--portfolio-font);
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  margin-bottom: 10px;
+}
+
+
+/* =========================================
+   20. LEGACY TECHNOLOGY ICONS
+========================================= */
+
+.about-icons {
+  display: flex;
+  flex-direction: column;
+
   justify-content: center;
-  text-align: center; /* Center align the icons */
+
+  flex: 1;
+  min-width: 0;
+
+  text-align: center;
 }
 
 .category {
-  margin-bottom: 2em;
+  margin-bottom: 24px;
 }
 
 .category h3 {
-  margin-bottom: 0.5em;
-  color: inherit; /* Inherit text color */
+  margin: 0 0 16px;
+
+  font-family: var(--portfolio-font);
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  color: inherit;
 }
 
 .icons {
   display: flex;
-  justify-content: space-around;
   flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
 }
 
 .icon {
   position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin: 8px;
+
+  font-size: 2rem;
 }
 
 .icon i {
-  font-size: 3em;
-  margin: 0.5em;
-  transition: color 0.3s ease;
-}
+  margin: 0;
 
-.icon[data-tooltip]:hover:after {
-  content: attr(data-tooltip);
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0.5em;
-  background-color: rgba(0, 0, 0, 0.8);
-  color: #ffffff;
-  border-radius: 5px;
-  white-space: nowrap;
-  z-index: 10;
+  font-size: 1.5em;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .icon[data-tooltip]:hover i {
-  color: #00bfa5; /* Teal color on hover */
+  color: var(--portfolio-accent);
+
+  transform: translateY(-3px);
 }
+
+
+/* =========================================
+   21. LEGACY TOOLTIPS
+========================================= */
+
+.icon[data-tooltip]::before {
+  content: attr(data-tooltip);
+
+  position: absolute;
+
+  bottom: calc(100% + 10px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 6px 10px;
+
+  background-color: var(--portfolio-primary);
+  color: #ffffff;
+
+  border-radius: 6px;
+
+  font-family: var(--portfolio-font);
+  font-size: 0.75rem;
+  font-weight: 400;
+
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  z-index: 10;
+
+  transition: opacity 0.2s ease;
+}
+
+.icon[data-tooltip]::after {
+  content: '';
+
+  position: absolute;
+
+  bottom: 100%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  border: 5px solid transparent;
+  border-top-color: var(--portfolio-primary);
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.icon[data-tooltip]:hover::before,
+.icon[data-tooltip]:hover::after,
+.icon[data-tooltip]:focus-visible::before,
+.icon[data-tooltip]:focus-visible::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+/* Technology colours */
 
 .icon i.fab.fa-python {
   color: #306998;
 }
 
 .icon i.fab.fa-js {
-  color: #f0db4f;
+  color: #c9a900;
 }
 
 .icon i.fab.fa-java {
@@ -457,11 +1167,11 @@ a:hover {
 }
 
 .icon i.fab.fa-unity {
-  color: #000000;
+  color: #172033;
 }
 
 .icon i.fas.fa-database {
-  color: #4db8ff;
+  color: #2563eb;
 }
 
 .icon i.fas.fa-snowflake {
@@ -473,45 +1183,99 @@ a:hover {
 }
 
 .icon i.fab.fa-github {
-  color: #4078c0;
+  color: #172033;
 }
 
 .icon i.fab.fa-jira {
   color: #0052cc;
 }
 
-/* Projects section */
+
+/* =========================================
+   22. DIVIDER
+========================================= */
+
+.divider {
+  align-self: stretch;
+  flex-shrink: 0;
+
+  width: 1px;
+
+  margin: 0 20px;
+
+  background-color: var(--portfolio-border);
+}
+
+
+/* =========================================
+   23. PROJECTS SECTION
+========================================= */
+
 .projects-section {
+  width: 100%;
+
+  padding: 60px 24px;
+
   text-align: center;
-  padding: 50px 20px; /* Add padding for smaller screens */
 }
 
 .projects-container {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(min(100%, 280px), 1fr)
+    );
+
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  gap: 24px;
 }
 
 .project-card {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  background-color: var(--portfolio-white);
+
+  border: 1px solid var(--portfolio-border);
+  border-radius: 12px;
+
+  box-shadow: var(--portfolio-shadow);
+
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
-  max-width: 300px; /* Adjust width as needed */
-  text-align: left; /* Align text to the left */
+
+  text-align: left;
+
+  color: var(--portfolio-primary);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .project-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 12px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-4px);
+
+  border-color: var(--portfolio-accent);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .project-card img {
+  display: block;
+
   width: 100%;
-  height: 200px; /* Fixed height to ensure uniform size */
-  object-fit: cover; /* Ensure the image covers the area without distortion */
+  height: 200px;
+
+  object-fit: cover;
 }
 
 .project-card .project-info {
@@ -520,154 +1284,772 @@ a:hover {
 
 .project-card h3 {
   margin: 0 0 10px;
+
+  font-family: var(--portfolio-font);
+  font-size: 1.1rem;
+  font-weight: 700;
+
+  color: var(--portfolio-primary);
 }
 
-/* Contact section */
+.project-card .project-info p {
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  color: #000000;
+}
+
+
+/* =========================================
+   24. CONTACT SECTION
+========================================= */
+
 .contact-section {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+
   align-items: center;
-  padding: 20px 20px;  /* Adjust padding to reduce height */
+  justify-content: center;
+
   width: 100%;
+
+  padding: 40px 20px;
+
   text-align: center;
-  opacity: 0.95;
 }
 
 .contact-section h2 {
-  font-size: 2em;
-  margin-bottom: 10px;
+  margin: 0 0 12px;
+
+  font-family: var(--portfolio-font);
+  font-size: 1.5rem;
+  font-weight: 700;
+
+  color: inherit;
 }
 
 .contact-section p {
-  font-size: 1em;
-  margin-bottom: 10px;
-  color: #666;
+  margin: 0 0 12px;
+
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  color: #000000;
 }
+
+.section.dark .contact-section p,
+.contact-section.section.dark p {
+  color: #cbd5e1;
+}
+
+.contact-section .contact-name {
+  margin-top: 16px;
+
+  font-family: var(--portfolio-font);
+  font-size: 1rem;
+  font-weight: 500;
+
+  color: inherit;
+}
+
+
+/* =========================================
+   25. GENERAL SOCIAL MEDIA LINKS
+========================================= */
 
 .social-links {
   display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
   justify-content: center;
-  margin-top: 10px;
+
+  gap: 16px;
+
+  margin-top: 12px;
 }
 
 .social-links a {
   position: relative;
-  margin: 0 10px;
-  color: #007bff;
-  font-size: 2em;
-  transition: color 0.2s;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 44px;
+  min-height: 44px;
+
+  margin: 0;
+
+  color: var(--portfolio-accent);
+
+  font-size: 1.8rem;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
+
+.social-links a:hover {
+  color: var(--portfolio-primary);
+
+  transform: translateY(-3px);
+}
+
+
+/* Social links inside dark sections */
+
+.section.dark .social-links a,
+.contact-section.dark .social-links a {
+  color: var(--hero-accent);
+}
+
+.section.dark .social-links a:hover,
+.contact-section.dark .social-links a:hover {
+  color: #ffffff;
+}
+
+
+/* =========================================
+   26. HERO SOCIAL LINKS
+========================================= */
+
+.portfolio-page .home-image .social-links {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 2px;
+
+  margin-top: 6px;
+}
+
+.portfolio-page .home-image .social-links a {
+  min-width: 44px;
+  min-height: 44px;
+
+  color: #e2e8f0;
+
+  font-size: 1.2rem;
+}
+
+.portfolio-page .home-image .social-links a:hover {
+  color: var(--hero-accent);
+
+  transform: translateY(-2px);
+}
+
+
+/* Social media tooltips */
 
 .social-links a::before {
   content: attr(data-hover);
+
   position: absolute;
-  top: -30px; /* Adjust this value to position the text correctly */
+
+  bottom: calc(100% + 8px);
   left: 50%;
+
   transform: translateX(-50%);
-  color: #000000;
-  font-size: 0.5em; /* Smaller font size */
+
+  padding: 6px 10px;
+
+  background-color: var(--portfolio-primary);
+  color: #ffffff;
+
+  border-radius: 6px;
+
+  font-size: 0.75rem;
+
+  white-space: nowrap;
+
   opacity: 0;
   visibility: hidden;
-  white-space: nowrap;
-  transition: opacity 0.3s, visibility 0.3s;
+
+  pointer-events: none;
+
+  transition: opacity 0.2s ease;
 }
 
-.social-links a:hover::before {
+.social-links a:hover::before,
+.social-links a:focus-visible::before {
   opacity: 1;
   visibility: visible;
 }
 
 
-.contact-name {
-  margin-top: 10px;
-  font-size: 1.2em;
-  color: inherit; /* Inherit text color */
-}
+/* =========================================
+   27. TABLET RESPONSIVENESS
+========================================= */
 
-/* Responsive styles */
-@media (max-width: 768px) {
-  .home-content {
-    flex-direction: column;
-    text-align: center; /* Center align text for smaller screens */
+@media (max-width: 1024px) {
+
+  /* Hero section */
+
+  .portfolio-page .home-content {
+    grid-template-columns:
+      minmax(0, 1fr) 200px;
+
+    gap: 36px;
   }
 
-  .resume-button {
-    display: inline-block;
-    width: auto; /* Make sure the button fits the content */
-    padding: 10px 20px;
-    margin: 0 auto; /* Center the button */
+  .portfolio-page .profile-pic {
+    width: 160px;
+    height: 160px;
   }
 
-  .home-text {
-    text-align: center;
+  .portfolio-page .hero-name {
+    font-size: 2.75rem;
   }
 
-  .about-sidebar {
-    display: flex;
-    flex-direction: row;
-    margin-right: 20px;
+  .portfolio-page .profile-location {
+    margin-top: 12px;
   }
 
-  .home-text .heading {
-    font-size: 1.5rem; /* Adjust h1 font size for mobile */
-    left:18%
-  }
 
-  .home-text .paragraph {
-    font-size: 1rem; /* Adjust paragraph font size for mobile */
-    margin-left: 25px;
-    margin-right: 25px;
-  }
-
-  .profile-pic {
-    width: 150px;
-    height: 150px;
-    margin-left: 100px; /* Reset margin for smaller screens */
-    margin-bottom: 40px;
-  }
+  /* About section */
 
   .about-container {
-    flex-direction: column;
+    width: 98%;
+
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .about-container .about-sidebar {
+    width: 145px;
+  }
+
+  .about-container .about-sidebar .tab-button {
+    padding: 12px 14px;
+  }
+
+
+  /* Professional cards */
+
+  .about-container .about-details {
+    gap: 12px;
+  }
+
+  .about-container .detail-item {
+    padding: 14px;
+  }
+
+  .about-container .detail-value {
+    font-size: 0.9rem;
+  }
+
+}
+
+
+/* =========================================
+   28. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* General sections */
+
+  .section {
+    padding: 36px 16px;
+  }
+
+
+  /* Navigation scroll offset */
+
+  .portfolio-page #home,
+  .portfolio-page #about,
+  .portfolio-page #projects,
+  .portfolio-page #contact {
+    scroll-margin-top: 72px;
+  }
+
+
+  /* Hero section */
+
+  .portfolio-page .home-section {
+    min-height: 0;
+    height: auto;
+
+    padding: 32px 20px;
+  }
+
+  .portfolio-page .home-content {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 20px;
+
     text-align: center;
-    padding: 1em; /* Reduce padding for smaller screens */
-  }
-
-  .heading {
-    top: 20%; /* Adjust this value to position it at the top of your DP */
-    left: 20%; /* Center it horizontally */
-    transform: translateX(-50%); /* Adjust position to be centered */
-  }
-
-  .tab-button {
-    padding: 6px 6px;
-    cursor: pointer;
-    font-size: 0.7em;
-    font-weight: bold;
-    margin: 0 8px; /* Add horizontal margin for spacing */
-    text-align: center;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
   }
 
 
-  .divider {
-    display: none; /* Hide divider on smaller screens */
-  }
+  /* Profile picture */
 
-  .projects-container {
-    flex-direction: column;
+  .portfolio-page .home-image {
+    grid-row: 1;
+
     align-items: center;
   }
 
-  .project-card {
-    max-width: 80%; /* Adjust max width for smaller screens */
+  .portfolio-page .profile-pic {
+    width: 120px;
+    height: 120px;
   }
 
-  .detail-item {
-    margin: 0px 0px; /* Add margin between detail items */
-    font-size: 0.7em;
+  .portfolio-page .profile-location {
+    margin-top: 10px;
+
+    font-size: 0.85rem;
   }
+
+
+  /* Hero social links */
+
+  .portfolio-page .home-image .social-links {
+    margin-top: 4px;
+
+    gap: 2px;
+  }
+
+  .portfolio-page .home-image .social-links a {
+    font-size: 1.1rem;
+  }
+
+
+  /* Hero introduction */
+
+  .portfolio-page .home-text {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    text-align: center;
+  }
+
+  .portfolio-page .hero-eyebrow {
+    font-size: 0.9rem;
+  }
+
+  .portfolio-page .hero-name {
+    font-size: 2.25rem;
+  }
+
+  .portfolio-page .hero-role {
+    font-size: 1.3rem;
+
+    margin-bottom: 14px;
+  }
+
+  .portfolio-page .hero-description {
+    max-width: 560px;
+
+    margin: 0 auto;
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+
+  /* Availability */
+
+  .portfolio-page .hero-availability-wrapper {
+    align-items: center;
+
+    margin: 18px 0 22px;
+  }
+
+  .portfolio-page .hero-status {
+    justify-content: center;
+
+    font-size: 0.8rem;
+
+    padding: 7px 12px;
+  }
+
+
+  /* Hero buttons */
+
+  .portfolio-page .hero-actions {
+    justify-content: center;
+  }
+
+
+  /* About section */
+
+  .about-container {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    width: 100%;
+
+    padding: 20px;
+    gap: 24px;
+
+    text-align: left;
+  }
+
+
+  /* Mobile sidebar */
+
+  .about-container .about-sidebar {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    gap: 10px;
+  }
+
+  .about-container .about-sidebar .tab-button {
+    width: 100%;
+    min-height: 48px;
+
+    margin: 0;
+    padding: 12px 8px;
+
+    font-size: 0.9rem;
+
+    text-align: center;
+  }
+
+
+  /* About content */
+
+  .about-container .about-content-wrapper {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+  }
+
+  .about-container .about-content {
+    width: 100%;
+
+    font-size: 1rem;
+    line-height: 1.8;
+
+    text-align: left;
+  }
+
+  .about-container .about-content > h1,
+  .about-container .about-content > h2,
+  .about-container .about-content > h3,
+  .about-container .about-content > h4,
+  .about-container .about-content-wrapper > h1,
+  .about-container .about-content-wrapper > h2,
+  .about-container .about-content-wrapper > h3,
+  .about-container .about-content-wrapper > h4 {
+    margin: 0 0 18px;
+
+    font-size: 1.3rem;
+
+    text-align: left;
+  }
+
+  .about-container .about-content > p,
+  .about-container .about-text p {
+    font-size: 0.95rem;
+
+    line-height: 1.75;
+
+    margin-bottom: 16px;
+
+    text-align: left;
+  }
+
+
+  /* Professional information cards */
+
+  .about-container .about-details {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 20px;
+  }
+
+  .about-container .detail-item {
+    padding: 14px;
+
+    gap: 7px;
+
+    font-size: 0.95rem;
+  }
+
+  .about-container .detail-title {
+    font-size: 0.75rem;
+  }
+
+  .about-container .detail-value {
+    font-size: 0.875rem;
+  }
+
+
+  /* Legacy technology icons */
+
+  .icons {
+    gap: 16px;
+  }
+
+  .icon {
+    font-size: 1.6rem;
+    margin: 6px;
+  }
+
+
+  /* Hide vertical divider */
+
+  .divider {
+    display: none;
+  }
+
+
+  /* Projects */
+
+  .projects-section {
+    padding: 36px 16px;
+  }
+
+  .projects-container {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 20px;
+  }
+
+  .project-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .project-card img {
+    height: 180px;
+  }
+
+  .project-card .project-info {
+    padding: 18px;
+  }
+
+
+  /* Contact */
+
+  .contact-section {
+    padding: 32px 16px;
+  }
+
 }
 
 
+/* =========================================
+   29. SMALL MOBILE DEVICES
+========================================= */
 
+@media (max-width: 480px) {
+
+  .section {
+    padding: 30px 12px;
+  }
+
+
+  /* Homepage */
+
+  .portfolio-page .home-section {
+    padding: 28px 16px;
+  }
+
+  .portfolio-page .home-content {
+    gap: 18px;
+  }
+
+  .portfolio-page .profile-pic {
+    width: 120px;
+    height: 120px;
+  }
+
+  .portfolio-page .hero-name {
+    font-size: 2rem;
+  }
+
+  .portfolio-page .hero-role {
+    font-size: 1.25rem;
+  }
+
+  .portfolio-page .hero-description {
+    font-size: 0.95rem;
+  }
+
+
+  /* Availability badge */
+
+  .portfolio-page .hero-status {
+    font-size: 0.75rem;
+
+    padding: 8px 12px;
+
+    gap: 8px;
+  }
+
+  .portfolio-page .status-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+
+  /* Hero buttons */
+
+  .portfolio-page .hero-actions {
+    gap: 10px;
+  }
+
+  .portfolio-page .hero-actions a {
+    flex: 1 1 140px;
+
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+
+
+  /* About section */
+
+  .about-container {
+    width: 100%;
+
+    padding: 14px;
+    gap: 20px;
+  }
+
+  .about-container .about-sidebar {
+    gap: 8px;
+  }
+
+  .about-container .about-sidebar .tab-button {
+    font-size: 0.85rem;
+
+    min-height: 44px;
+
+    padding: 10px 6px;
+  }
+
+
+  /* Professional information cards */
+
+  .about-container .about-details {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 10px;
+  }
+
+  .about-container .detail-item {
+    padding: 14px;
+
+    gap: 7px;
+  }
+
+  .about-container .detail-heading {
+    gap: 8px;
+  }
+
+  .about-container .detail-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .about-container .detail-title {
+    font-size: 0.8rem;
+  }
+
+  .about-container .detail-value {
+    font-size: 0.9rem;
+  }
+
+
+  /* Projects */
+
+  .project-card img {
+    height: 160px;
+  }
+
+}
+
+
+/* =========================================
+   30. TOUCHSCREEN SUPPORT
+========================================= */
+
+@media (hover: none) {
+
+  .portfolio-page .profile-pic:hover,
+  .project-card:hover,
+  .social-links a:hover,
+  .portfolio-page .home-image .social-links a:hover,
+  .icon[data-tooltip]:hover i {
+    transform: none;
+  }
+
+  .about-container .detail-item:hover {
+    border-color: var(--portfolio-border);
+    box-shadow: none;
+  }
+
+  .icon[data-tooltip]::before,
+  .icon[data-tooltip]::after,
+  .social-links a::before {
+    display: none;
+  }
+
+}
+
+
+/* =========================================
+   31. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .portfolio-page .profile-pic,
+  .button,
+  .resume-button,
+  .hero-project-button,
+  .tab-button,
+  .project-card,
+  .social-links a,
+  .about-container .detail-item,
+  .icon i,
+  .icon[data-tooltip]::before,
+  .icon[data-tooltip]::after {
+    animation: none;
+    transition: none;
+  }
+
+  .portfolio-page .profile-pic:hover,
+  .project-card:hover,
+  .social-links a:hover,
+  .portfolio-page .home-image .social-links a:hover,
+  .icon[data-tooltip]:hover i {
+    transform: none;
+  }
+
+}

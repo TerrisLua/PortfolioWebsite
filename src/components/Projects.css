@@ -1,126 +1,680 @@
-.projects-section {
-  padding: 60px 0;
-  background-color: #000;
-  text-align: center;
-  color: #fff;
-}
 
-.projects-section h2,
-.projects-section p {
-  margin: 0 0 20px;
-  color: #fff;
-}
+/* =========================================
+   1. PROJECT SECTION WRAPPER
+========================================= */
 
-.scroll-buttons {
-  margin-bottom: 15px;
-}
-
-.scroll-btn {
-  background-color: #fff;
-  color: #000;
-  border: none;
-  padding: 10px 15px;
-  margin: 0 5px;
-  font-size: 18px;
-  cursor: pointer;
-  border-radius: 6px;
-}
-
-/* Scroll container */
-.projects-scroll-container {
+.portfolio-page #projects.section {
   display: flex;
-  flex-direction: row;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-  padding: 20px 40px;
-  padding-left: 80px; /* Left spacing */
-  gap: 40px;
-  max-width: 100vw;
-  box-sizing: border-box;
-}
 
-.projects-scroll-container::-webkit-scrollbar {
-  display: none;
-}
+  align-items: center;
+  justify-content: center;
 
-/* Project Card */
-.project-card {
-  flex: 0 0 25%; /* Show up to 4 per row on large screens */
-  max-width: 300px;
-  min-width: 250px;
-  background: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-  text-align: left;
-  transition: transform 0.3s;
-}
-
-.project-card:hover {
-  transform: translateY(-10px);
-}
-
-.project-image {
   width: 100%;
-  height: 150px;
-  object-fit: cover;
+
+  padding: 56px 20px;
+
+  background-color: #f5f6f8;
+
+  color: #172033;
 }
 
-.project-content {
-  padding: 20px;
-  background-color: #f0f0f0;
-  color: #000; /* Ensure all inner text is black */
-}
 
-.project-content h3 {
-  font-size: 1.2em;
-  margin-bottom: 10px;
+/* =========================================
+   2. PROJECT SECTION CONTAINER
+========================================= */
+
+.portfolio-projects-section {
+  width: 95%;
+  max-width: 1200px;
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 0;
+
+  font-family: var(
+    --portfolio-font,
+    'Segoe UI',
+    Arial,
+    sans-serif
+  );
+
   text-align: center;
-  color: #000;
 }
 
-.project-content p {
-  font-size: 0.9em;
-  margin-bottom: 15px;
-  color: #000;
+
+/* =========================================
+   3. SECTION HEADING
+========================================= */
+
+.portfolio-projects-heading {
+  max-width: 700px;
+
+  margin: 0 auto 32px;
+
+  text-align: center;
 }
 
-.project-link {
+.portfolio-projects-heading h2 {
+  margin: 0 0 10px;
+
+  font-size: 1.75rem;
+  font-weight: 700;
+
+  line-height: 1.4;
+
+  color: #172033;
+}
+
+.portfolio-projects-heading p {
+  margin: 0;
+
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  color: #475569;
+}
+
+
+/* =========================================
+   4. RESPONSIVE PROJECT GRID
+========================================= */
+
+.portfolio-projects-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  width: 100%;
+
+  margin: 0 auto;
+
+  gap: 24px;
+}
+
+
+/* =========================================
+   5. INDIVIDUAL PROJECT CARD
+========================================= */
+
+.portfolio-project-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  background-color: #ffffff;
+
+  border: 1px solid #dce1e7;
+  border-radius: 12px;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  overflow: hidden;
+
+  text-align: left;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+/* Card hover effect */
+
+@media (hover: hover) {
+
+  .portfolio-project-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #87bcb1;
+
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.07);
+  }
+
+}
+
+
+/* =========================================
+   6. PROJECT THUMBNAILS
+========================================= */
+
+.portfolio-project-thumbnail {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  background-color: #0c1729;
+
+  border-bottom: 1px solid #dce1e7;
+
+  overflow: hidden;
+}
+
+.portfolio-project-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+
+/* =========================================
+   7. PROJECT CONTENT
+========================================= */
+
+.portfolio-project-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 20px;
+
+  background-color: #ffffff;
+
+  text-align: left;
+}
+
+
+/* =========================================
+   8. PROJECT CATEGORY AND STATUS
+========================================= */
+
+.portfolio-project-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-bottom: 10px;
+}
+
+.portfolio-project-category {
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.2px;
+
+  color: #087c68;
+}
+
+
+/* In-progress indicator */
+
+.portfolio-project-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 0.7rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  color: #92400e;
+}
+
+.portfolio-project-status-dot {
   display: inline-block;
-  font-size: 0.8em;
-  padding: 10px 13px;
-  background-color: #000;
-  color: #fff;
-  border-radius: 25px;
+
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  background-color: #d97706;
+
+  border-radius: 50%;
+}
+
+
+/* =========================================
+   9. PROJECT TITLE
+========================================= */
+
+.portfolio-project-content
+.portfolio-project-title {
+  margin: 0 0 12px;
+
+  font-size: 1.125rem;
+  font-weight: 700;
+
+  line-height: 1.4;
+
+  color: #172033;
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   10. PROJECT DESCRIPTION
+========================================= */
+
+.portfolio-project-content
+.portfolio-project-description {
+  margin: 0 0 18px;
+
+  font-size: 0.9rem;
+  font-weight: 400;
+
+  line-height: 1.75;
+
+  color: #000000;
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   11. TECHNOLOGY TAGS
+========================================= */
+
+.portfolio-project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: flex-start;
+
+  gap: 6px;
+
+  margin: 0 0 20px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.portfolio-project-tag {
+  display: inline-flex;
+
+  align-items: center;
+
+  margin: 0;
+  padding: 4px 9px;
+
+  background-color: #e0f2ed;
+
+  border: 1px solid #d0e7df;
+  border-radius: 5px;
+
+  font-size: 0.72rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  color: #087c68;
+
+  list-style: none;
+}
+
+
+/* =========================================
+   12. PROJECT CARD FOOTER
+========================================= */
+
+.portfolio-project-footer {
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+
+  margin-top: auto;
+  padding-top: 15px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+
+/* =========================================
+   13. GITHUB REPOSITORY LINK
+========================================= */
+
+.portfolio-project-link {
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+  min-height: 30px;
+
+  gap: 8px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  color: #172033;
+
   text-decoration: none;
-  transition: background-color 0.3s, color 0.3s;
+
+  transition: color 0.2s ease;
 }
 
-.project-link:hover {
-  background-color: #f3f3f3;
-  color: #000;
+.portfolio-project-link:hover {
+  color: #087c68;
+
+  text-decoration: none;
 }
 
-/* Responsive - Medium screens */
+
+/* GitHub icon */
+
+.portfolio-project-link .fa-github {
+  font-size: 1.1rem;
+}
+
+
+/* External link icon */
+
+.portfolio-project-external-icon {
+  margin-left: auto;
+
+  font-size: 0.75rem;
+
+  color: #087c68;
+}
+
+
+/* =========================================
+   14. EXPLORE MORE ON GITHUB
+========================================= */
+
+.portfolio-projects-more {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin-top: 32px;
+}
+
+.portfolio-projects-more-link {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  gap: 10px;
+
+  padding: 10px 18px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #dce1e7;
+  border-radius: 8px;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  color: #172033;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.portfolio-projects-more-link:hover {
+  background-color: #e0f2ed;
+
+  border-color: #087c68;
+
+  color: #087c68;
+}
+
+.portfolio-projects-more-link .fa-github {
+  font-size: 1.15rem;
+}
+
+.portfolio-projects-more-link
+.fa-external-link-alt {
+  font-size: 0.75rem;
+
+  color: #087c68;
+}
+
+
+/* =========================================
+   15. KEYBOARD ACCESSIBILITY
+========================================= */
+
+.portfolio-project-link:focus-visible,
+.portfolio-projects-more-link:focus-visible {
+  outline: 2px solid #087c68;
+
+  outline-offset: 4px;
+
+  border-radius: 4px;
+}
+
+
+/* =========================================
+   16. TABLET RESPONSIVENESS
+========================================= */
+
 @media (max-width: 1024px) {
-  .project-card {
-    flex: 0 0 250px;
-    max-width: 250px;
+
+  .portfolio-page #projects.section {
+    padding: 48px 20px;
   }
+
+  .portfolio-projects-section {
+    width: 98%;
+  }
+
+  .portfolio-projects-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .portfolio-project-content {
+    padding: 18px;
+  }
+
 }
 
-/* Responsive - Tablets */
+
+/* =========================================
+   17. MOBILE RESPONSIVENESS
+========================================= */
+
 @media (max-width: 768px) {
-  .project-card {
-    flex: 0 0 220px;
-    max-width: 220px;
+
+  .portfolio-page #projects.section {
+    padding: 36px 16px;
   }
+
+  .portfolio-projects-section {
+    width: 100%;
+  }
+
+  .portfolio-projects-heading {
+    margin-bottom: 24px;
+  }
+
+  .portfolio-projects-heading h2 {
+    font-size: 1.5rem;
+  }
+
+  .portfolio-projects-heading p {
+    font-size: 0.9rem;
+  }
+
+  .portfolio-projects-grid {
+    gap: 16px;
+  }
+
+  .portfolio-project-content {
+    padding: 16px;
+  }
+
+  .portfolio-project-content
+  .portfolio-project-title {
+    font-size: 1.05rem;
+  }
+
+  .portfolio-project-content
+  .portfolio-project-description {
+    font-size: 0.875rem;
+  }
+
 }
 
-/* Responsive - Mobile */
-@media (max-width: 480px) {
-  .project-card {
-    flex: 0 0 90%;
-    max-width: 90%;
+
+/* =========================================
+   18. SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 600px) {
+
+  .portfolio-page #projects.section {
+    padding: 32px 16px;
   }
+
+  .portfolio-projects-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .portfolio-project-card {
+    border-radius: 10px;
+  }
+
+  .portfolio-project-content {
+    padding: 18px;
+  }
+
+  .portfolio-project-content
+  .portfolio-project-title {
+    font-size: 1.125rem;
+  }
+
+  .portfolio-project-tag {
+    font-size: 0.75rem;
+  }
+
+  .portfolio-projects-more {
+    margin-top: 24px;
+  }
+
 }
+
+
+/* =========================================
+   19. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .portfolio-project-card,
+  .portfolio-project-link,
+  .portfolio-projects-more-link {
+    transition: none;
+  }
+
+  .portfolio-project-card:hover {
+    transform: none;
+  }
+
+}
+
+/* =========================================
+   TECHNOLOGY STACK
+========================================= */
+
+.portfolio-project-stack {
+  width: 100%;
+  margin-top: 0;
+}
+
+.portfolio-project-stack-heading {
+  margin: 0 0 10px;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: #172033;
+}
+
+
+/* Technology tags */
+
+.portfolio-project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin: 0 0 20px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.portfolio-project-tag {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 9px;
+
+  background-color: #e0f2ed;
+
+  border: 1px solid #d0e7df;
+  border-radius: 5px;
+
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: #087c68;
+}
+
+
