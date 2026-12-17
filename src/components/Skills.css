@@ -1,82 +1,429 @@
+
+/* =========================================
+   1. SKILLS THEME
+========================================= */
+
 .skills-section {
-  color: #fff; /* Set text color to white */
+  --skills-primary: #087c68;
+  --skills-heading: #000000;
+  --skills-text: #000000;
+
+  --skills-background: #ffffff;
+  --skills-border: #dce1e7;
+
+  --skills-accent-light: #e0f2ed;
+  --skills-tag-background: #edf1f5;
+
+  --skills-font: 'Segoe UI', Arial, sans-serif;
+
+  --skills-card-radius: 12px;
+  --skills-card-padding: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--skills-font);
+  font-size: 1rem;
+  font-weight: 400;
+
+  color: var(--skills-text);
+
+  text-align: left;
 }
 
-.skills-category {
-  margin-bottom: 10px;
+.skills-section *,
+.skills-section *::before,
+.skills-section *::after {
+  box-sizing: border-box;
 }
 
-.skills-category h4 {
-  margin-bottom: 10px;
-  color: #000000; /* Ensure the label text is white */
-  font-size: 0.8em; /* Adjust font size */
-  font-weight: bold; /* Ensure font weight is bold */
+
+/* =========================================
+   2. SKILLS INTRODUCTION
+========================================= */
+
+.skills-section .skills-introduction {
+  margin: 0 0 24px;
+
+  font-family: var(--skills-font);
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  color: var(--skills-text);
+
+  text-align: left;
 }
 
-.skills-icons {
+
+/* =========================================
+   3. RESPONSIVE SKILLS GRID
+========================================= */
+
+.skills-section .skills-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 16px;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =========================================
+   4. SKILL CATEGORY CARDS
+========================================= */
+
+.skills-section .skills-card {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: var(--skills-card-padding);
+
+  background-color: var(--skills-background);
+
+  border: 1px solid var(--skills-border);
+  border-radius: var(--skills-card-radius);
+
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.035);
+
+  text-align: left;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.skills-section .skills-card:hover {
+  border-color: #9fcfc2;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+
+/* Full-width category card */
+
+.skills-section .skills-card-full {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   5. CARD HEADER
+========================================= */
+
+.skills-section .skills-card-header {
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 12px;
+
+  margin: 0 0 18px;
+}
+
+
+/* =========================================
+   6. CATEGORY ICON
+========================================= */
+
+.skills-section .skills-category-icon {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  background-color: var(--skills-accent-light);
+
+  border: 1px solid #b5ded2;
+  border-radius: 10px;
+
+  color: var(--skills-primary);
+}
+
+.skills-section .skills-category-icon svg {
+  display: block;
+
+  width: 22px;
+  height: 22px;
+}
+
+
+/* =========================================
+   7. CATEGORY TITLE
+========================================= */
+
+.skills-section .skills-category-title {
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--skills-font);
+  font-size: 1.1rem;
+  font-weight: 700;
+
+  line-height: 1.4;
+
+  color: var(--skills-heading);
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   8. SKILL TAG CONTAINER
+========================================= */
+
+.skills-section .skills-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
-}
 
-.skill-item {
-  font-size: 2em;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  background-color: #000;
-  border-radius: 50%;
-  transition: transform 0.3s;
+
+  width: 100%;
+
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
 }
 
-.skill-item i {
-    color: inherit; /* Reset icon color to inherit */
-    transition: font-size 0.3s; /* Add transition for font size */
+
+/* =========================================
+   9. INDIVIDUAL SKILL TAGS
+========================================= */
+
+.skills-section .skills-tags li {
+  display: inline-flex;
+
+  align-items: center;
+
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 7px 12px;
+
+  background-color: var(--skills-tag-background);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+
+  font-family: var(--skills-font);
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  color: var(--skills-text);
+
+  list-style: none;
+
+  overflow-wrap: anywhere;
+
+  cursor: default;
+}
+
+
+/* =========================================
+   10. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .skills-section .skills-grid {
+    gap: 14px;
   }
-  
 
-.skill-item:hover {
-  transform: scale(1.1);
-  background-color: #333;
+  .skills-section .skills-card {
+    padding: 18px;
+  }
+
+  .skills-section .skills-card-header {
+    gap: 10px;
+  }
+
+  .skills-section .skills-category-title {
+    font-size: 1rem;
+  }
+
+  .skills-section .skills-category-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .skills-section .skills-tags li {
+    font-size: 0.8rem;
+
+    padding: 6px 10px;
+  }
+
 }
 
 
-.skill-item[data-tooltip]:hover:before,
-.skill-item[data-tooltip]:hover:after {
-  visibility: visible;
-  opacity: 1;
-  font-size: 0.3em; /* Decrease the font size of the tooltip text on hover */
+/* =========================================
+   11. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+  .skills-section {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Single-column mobile layout */
+
+  .skills-section .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 14px;
+  }
+
+  .skills-section .skills-introduction {
+    margin-bottom: 20px;
+
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .skills-section .skills-card {
+    padding: 18px;
+
+    border-radius: 10px;
+  }
+
+  .skills-section .skills-card-header {
+    gap: 12px;
+
+    margin-bottom: 16px;
+  }
+
+  .skills-section .skills-category-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .skills-section .skills-category-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .skills-section .skills-category-title {
+    font-size: 1.05rem;
+
+    line-height: 1.4;
+  }
+
+  .skills-section .skills-tags {
+    gap: 7px;
+  }
+
+  .skills-section .skills-tags li {
+    font-size: 0.85rem;
+
+    padding: 6px 10px;
+  }
 
 }
 
-.skill-item[data-tooltip]:before {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #f8f8f8;
-  color: #000;
-  padding: 5px 10px;
-  border-radius: 5px;
-  white-space: nowrap;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+
+/* =========================================
+   12. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 480px) {
+
+  .skills-section .skills-card {
+    padding: 15px;
+  }
+
+  .skills-section .skills-grid {
+    gap: 12px;
+  }
+
+  .skills-section .skills-card-header {
+    gap: 10px;
+  }
+
+  .skills-section .skills-category-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .skills-section .skills-category-title {
+    font-size: 1rem;
+  }
+
+  .skills-section .skills-tags li {
+    font-size: 0.8rem;
+
+    padding: 6px 9px;
+  }
+
 }
 
-.skill-item[data-tooltip]:after {
-  content: '';
-  position: absolute;
-  bottom: calc(100% - 5px);
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 5px;
-  border-style: solid;
-  border-color: transparent transparent #00ff89 transparent;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+
+/* =========================================
+   13. TOUCHSCREEN SUPPORT
+========================================= */
+
+@media (hover: none) {
+
+  .skills-section .skills-card:hover {
+    border-color: var(--skills-border);
+
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.035);
+  }
+
+}
+
+
+/* =========================================
+   14. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skills-section .skills-card {
+    transition: none;
+    animation: none;
+  }
+
 }
