@@ -82,7 +82,7 @@ const experiences = [
         label: 'Weekly Time Saved'
       },
       {
-        value: '10,000+',
+        value: '100,000+',
         label: 'Records Processed'
       },
       {
@@ -92,12 +92,12 @@ const experiences = [
     ],
 
     descriptions: [
-      'Successfully balanced a full-time Computer Science degree while working full-time as a Junior Data Engineer.',
-      'Built ETL pipelines to ingest, clean and transform data from APIs, databases and CSV files, saving multiple departments 5–7 hours weekly.',
-      'Processed and cleaned over 10,000 survey records, improving data quality for internal reporting.',
-      'Identified and resolved data discrepancies across multiple sources, ensuring 99.5%+ data quality for reporting dashboards and executive use.',
-      'Documented data workflows and worked with analysts to align pipeline logic with reporting needs.',
-      'Explored Alibaba Cloud Function Compute for event-based Excel ingestion from OSS to databases, reducing manual upload steps.'
+      'Developed ETL pipelines integrating APIs, databases and CSV files, saving multiple departments 5–7 hours of manual work weekly.',
+      'Processed, cleaned and validated over 100,000 survey records to improve data accuracy and consistency.',
+      'Identified and resolved data discrepancies in the product master list, maintaining over 99.5% data accuracy across SKU IDs and brand names.',
+      'Documented data workflows and collaborated with analysts to align pipeline logic with reporting requirements.',
+      'Explored Alibaba Cloud Function Compute for event-based Excel ingestion from Object Storage Service (OSS) into databases, reducing manual upload steps.',
+      'Successfully balanced full-time Computer Science studies alongside full-time employment, demonstrating strong time management and commitment.'
     ],
 
     skills: [
@@ -113,6 +113,7 @@ const experiences = [
       'Alibaba Cloud',
       'Excel',
       'SharePoint',
+      'dbt',
       'Lazada API'
     ]
   }
